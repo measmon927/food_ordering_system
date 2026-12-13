@@ -291,7 +291,7 @@
     display: none;
   }
 
-    .card-padded{
+  .card-padded {
     width: 100%;
   }
 
@@ -343,10 +343,6 @@
   }
 
   .hero-menu-btn {
-    width: 100%;
-  }
-
-  .card-padded{
     width: 100%;
   }
 

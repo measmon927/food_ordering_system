@@ -261,7 +261,6 @@
 
 .menu-layout {
   display: flex;
-  align-items: flex-start;
   gap: 24px;
 }
 
@@ -745,7 +744,6 @@
 /* ==================== CHECKOUT VIEW ==================== */
 .checkout-layout {
   display: flex;
-  align-items: flex-start;
   gap: 24px;
 }
 
