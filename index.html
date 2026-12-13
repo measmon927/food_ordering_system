@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover traditional Cambodian food and place your order with Mlup Khmer.">
+  <meta name="theme-color" content="#183B2E">
+  <title>Mlup Khmer | Authentic Khmer Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Moul&family=Moulpali&family=Preahvihear&family=Roboto:ital,wght@0,100..900;1,100..900&family=Siemreap&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" href="assets/mlupkhmer_logo.png">
+</head>
+
+<body>
+
+  <!-- Sticky Top Navigation (transparent at top, solid when scrolled) -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a href="#view-home" class="brand" data-nav="home">
+        <img src="assets/mlupkhmer_logo_no_bg.png" alt="Mlup Khmer logo">
+        <div class="brand-title">
+          <span class="brand-name">ម្លប់ខ្មែរ</span>
+          <span class="brand-name-eng">Mlup Khmer</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-link is-active" data-nav="home">
+          ទំព័រដើម
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="menu">
+          ម៉ឺនុយ
+          <span>Menu</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="checkout">
+          ការបញ្ជាទិញ
+          <span>Checkout</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="history">
+          ប្រវត្តិការបញ្ជាទិញ
+          <span>Order History</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="about">
+          អំពីយើង
+          <span>About Us</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light or dark theme"
+          title="Switch theme">
+          <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+          <span id="theme-label">Dark</span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <span>ម៉ឺនុយ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW 0: HOME ==================== -->
+    <section id="view-home" class="view" aria-label="Home">
+      <div class="container hero-section">
+        <div class="hero-banner">
+          <!-- Left content -->
+          <div class="hero-message">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-line"></span>
+              ម្ហូបខ្មែរបែបប្រពៃណី
+              <span class="eyebrow-en">AUTHENTIC KHMER CUISINE</span>
+            </p>
+
+            <h1 class="hero-title">
+              រសជាតិដើម
+              <br>
+              <span>នៃម្ហូបខ្មែរ</span>
+            </h1>
+
+            <p class="hero-subtitle hero-subtitle-desktop">
+              A Taste of Cambodia
+            </p>
+
+            <p class="hero-subtitle hero-subtitle-mobile">
+              ស្វែងយល់ពីរសជាតិម្ហូបខ្មែរប្រពៃណី
+              ដែលចម្អិនដោយក្តីស្រឡាញ់។
+            </p>
+
+            <div class="hero-description">
+              <p>
+                ស្វាគមន៍មកកាន់ម្លប់ខ្មែរ ជាកន្លែងដែលរសជាតិ
+                ម្ហូបខ្មែរប្រពៃណីត្រូវបានថែរក្សា និងបង្កើតឡើង
+                ដោយគ្រឿងផ្សំស្រស់ៗ និងក្តីស្រឡាញ់។
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="hero-menu-btn" data-nav="menu">
+                មើលម៉ឺនុយ
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="hero-bottom-info">
+              <span>
+                <i class="fa-solid fa-leaf"></i>
+                គ្រឿងផ្សំស្រស់ៗ
+              </span>
+
+              <span>
+                <i class="fa-solid fa-utensils"></i>
+                រសជាតិខ្មែរពិតប្រាកដ
+              </span>
+            </div>
+          </div>
+
+          <!-- Right image -->
+          <div class="hero-image">
+            <div class="image-frame">
+              <img src="assets/khmer_food.jpg" alt="Traditional Cambodian dishes served at Mlup Khmer"
+                fetchpriority="high" decoding="async">
+
+              <div class="image-caption">
+                <span>OUR SIGNATURE</span>
+                <h3>Authentic Khmer Food</h3>
+                <p>រសជាតិដើម នៃម្ហូបខ្មែរ</p>
+              </div>
+            </div>
+
+            <div class="image-decoration"></div>
+
+            <div class="floating-label">
+              <i class="fa-solid fa-star"></i>
+              <span>Made with Love</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: MENU ==================== -->
+    <section id="view-menu" class="view is-hidden" aria-label="Khmer food menu">
+      <div class="container menu-section" id="menu-catalog">
+        <!-- Mobile Quick Order Bar -->
+        <div class="mobile-order-bar">
+          <div>
+            <p class="mobile-bar-count" id="mobile-bar-count">0 មុខក្នុងកន្ត្រក</p>
+            <p class="mobile-bar-total" id="mobile-bar-total">$0.00 សរុប</p>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="mobile-view-cart-btn">
+            <span>មើលកន្ត្រក</span>
+            <img src="assets/icon-arrow.svg" alt="">
+          </button>
+        </div>
+
+        <div class="menu-layout">
+          <!-- Left: Explore the Menu -->
+          <div class="catalog-column">
+            <div class="menu-header-card">
+              <div class="section-intro">
+                <p class="eyebrow">ម៉ឺនុយខ្មែរ និងអង់គ្លេស · KHMER &amp; ENGLISH</p>
+                <h1 class="section-heading">ស្វែងរកមុខម្ហូប · Explore Menu</h1>
+                <p class="section-subtext">ជ្រើសរើសម្ហូបដែលអ្នកចូលចិត្ត — ស្វែងរកជាភាសាខ្មែរ ឬអង់គ្លេស។</p>
+              </div>
+
+              <div class="menu-controls">
+                <div class="category-pills" id="category-pills" role="tablist" aria-label="Menu categories">
+                  <button type="button" class="category-pill is-active" data-category="All items">ទាំងអស់ · All</button>
+                  <button type="button" class="category-pill" data-category="Starters">បើកឆាក · Starters</button>
+                  <button type="button" class="category-pill" data-category="Mains">ម្ហូបចម្បង · Mains</button>
+                  <button type="button" class="category-pill" data-category="Desserts">បង្អែម · Desserts</button>
+                  <button type="button" class="category-pill" data-category="Drinks">ភេសជ្ជៈ · Drinks</button>
+                  <button type="button" class="category-pill" data-category="Specials">ពិសេស · Specials</button>
+                </div>
+
+                <label class="category-filter-wrap">
+                  <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                  <select id="category-select" class="category-select" aria-label="Filter menu by category">
+                    <option value="All items">ទាំងអស់ · All</option>
+                    <option value="Starters">បើកឆាក · Starters</option>
+                    <option value="Mains">ម្ហូបចម្បង · Mains</option>
+                    <option value="Desserts">បង្អែម · Desserts</option>
+                    <option value="Drinks">ភេសជ្ជៈ · Drinks</option>
+                    <option value="Specials">ពិសេស · Specials</option>
+                  </select>
+                </label>
+
+                <label class="search-field">
+                  <img src="assets/icon-search.svg" alt="">
+                  <input type="search" id="menu-search" placeholder="ស្វែងរកមុខម្ហូប… Search dishes"
+                    aria-label="Search the menu">
+                </label>
+              </div>
+
+              <div class="menu-meta-bar">
+                <p class="dish-count" id="dish-count">បង្ហាញ 52 មុខម្ហូប</p>
+              </div>
+            </div>
+
+            <!-- Scrollable Explore Menu Container -->
+            <div class="menu-scroll-box">
+              <div class="dish-grid" id="dish-grid"></div>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary Sidebar (order type kept only in Checkout) -->
+          <aside class="card cart-sidebar" id="cart-sidebar" aria-label="Your order">
+            <div class="cart-header">
+              <img src="assets/icon-bag-alt.svg" alt="">
+              <h2 class="card-title">ការបញ្ជាទិញ</h2>
+              <span class="badge-soft" id="sidebar-item-count">0 មុខ</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="divider"></div>
+
+            <div class="totals-list">
+              <div class="total-row">
+                <span>សរុបរង (Subtotal)</span>
+                <strong id="sidebar-subtotal">$0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>ពន្ធ (Tax 8%)</span>
+                <strong id="sidebar-tax">$0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>សេវាកម្ម (Service)</span>
+                <strong id="sidebar-service">$0.00</strong>
+              </div>
+              <div class="divider"></div>
+              <div class="total-row total-row-grand">
+                <strong>សរុប (Total)</strong>
+                <strong class="text-accent" id="sidebar-total">$0.00</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary btn-full" id="continue-checkout-btn">
+              <span>បន្តទៅការទូទាត់ · Checkout</span>
+              <img src="assets/icon-arrow.svg" alt="">
+            </button>
+            <p class="helper-note">ជ្រើសរើស Dine-in, Take away ឬ Delivery នៅទំព័របន្ទាប់។</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CHECKOUT ==================== -->
+    <section id="view-checkout" class="view is-hidden" aria-label="Checkout">
+      <div class="container page-body">
+        <div class="progress-bar">
+          <button type="button" class="back-link" data-nav="menu">
+            <img src="assets/icon-back.svg" alt="">
+            <span>ត្រឡប់ទៅម៉ឺនុយ</span>
+          </button>
+        </div>
+
+        <div class="page-header">
+          <h1 class="page-title">ការទូទាត់ · Checkout</h1>
+          <p class="page-subtitle">ពិនិត្យការបញ្ជាទិញរបស់អ្នក និងបំពេញព័ត៌មានទំនាក់ទំនង។</p>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Left: Form -->
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <div class="card card-padded">
+              <div class="card-heading-row">
+                <div class="icon-badge icon-badge-sm">
+                  <img src="assets/icon-receipt.svg" alt="">
+                </div>
+                <h2 class="card-title-sm">ព័ត៌មានអតិថិជន · Customer</h2>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="customer-name" class="field-label">ឈ្មោះពេញ (Full name) *</label>
+                  <input type="text" id="customer-name" class="text-input" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក" required>
+                </div>
+
+                <div class="field-group">
+                  <label for="customer-phone" class="field-label">លេខទូរស័ព្ទ (Phone) *</label>
+                  <input type="tel" id="customer-phone" class="text-input" placeholder="+855 12 345 678" required>
+                  <p class="field-hint">ដាក់លេខកូដប្រទេសដើម្បីងាយស្រួលទាក់ទង។</p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="order-notes" class="field-label">ចំណាំបន្ថែម (Order notes)</label>
+                <textarea id="order-notes" class="text-area" rows="2"
+                  placeholder="បញ្ជាក់បន្ថែម ឬអាហារដែលមិនញ៉ាំ…"></textarea>
+              </div>
+            </div>
+
+            <div class="card card-padded">
+              <div class="card-heading-row">
+                <div class="icon-badge icon-badge-sm">
+                  <img src="assets/icon-pin-red.svg" alt="">
+                </div>
+                <h2 class="card-title-sm">វិធីទទួលម្ហូប · Order type</h2>
+              </div>
+
+              <div class="fulfillment-grid">
+                <button type="button" class="fulfillment-card is-selected" data-fulfillment="Dine-in">
+                  <img src="assets/icon-grid.svg" alt="">
+                  <span class="fulfillment-text">
+                    <strong>ញ៉ាំនៅហាង · Dine-in</strong>
+                    <small>Eat at the restaurant</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">●</span>
+                </button>
+
+                <button type="button" class="fulfillment-card" data-fulfillment="Take away">
+                  <img src="assets/icon-bag-alt.svg" alt="">
+                  <span class="fulfillment-text">
+                    <strong>ខ្ចប់ទៅផ្ទះ · Take away</strong>
+                    <small>Ready in 20–30 min</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">○</span>
+                </button>
+
+                <button type="button" class="fulfillment-card" data-fulfillment="Delivery">
+                  <img src="assets/icon-pin-gray.svg" alt="">
+                  <span class="fulfillment-text">
+                    <strong>ដឹកជញ្ជូន · Delivery</strong>
+                    <small>Delivered to your door</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">○</span>
+                </button>
+              </div>
+
+              <div class="field-group" id="dinein-table-group">
+                <label for="table-number" class="field-label">លេខតុ (Table number - optional)</label>
+                <input type="text" id="table-number" class="text-input" placeholder="ឧ. តុលេខ 4">
+              </div>
+
+              <div class="field-group is-hidden" id="delivery-address-group">
+                <label for="delivery-address" class="field-label">អាសយដ្ឋានដឹកជញ្ជូន (Delivery address) *</label>
+                <input type="text" id="delivery-address" class="text-input" placeholder="ផ្លូវ ផ្ទះលេខ ឬទីតាំងជិតខាង…">
+              </div>
+            </div>
+
+            <!-- Selectable Payment Method -->
+            <div class="card card-padded">
+              <div class="card-heading-row">
+                <div class="icon-badge icon-badge-sm">
+                  <img src="assets/icon-check-red.svg" alt="">
+                </div>
+                <h2 class="card-title-sm">វិធីទូទាត់ប្រាក់ · Payment</h2>
+              </div>
+
+              <div class="payment-grid">
+                <button type="button" class="payment-option is-selected" data-payment="Cash">
+                  <span class="fulfillment-text">
+                    <strong>សាច់ប្រាក់ · Cash</strong>
+                    <small id="cash-payment-hint">ទូទាត់នៅតុគិតលុយ</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">●</span>
+                </button>
+
+                <button type="button" class="payment-option" data-payment="ABA Pay / KHQR">
+                  <span class="fulfillment-text">
+                    <strong>ABA Pay / KHQR</strong>
+                    <small>ស្កេន QR កូដ</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">○</span>
+                </button>
+
+                <button type="button" class="payment-option" data-payment="Card">
+                  <span class="fulfillment-text">
+                    <strong>កាតធនាគារ · Card</strong>
+                    <small>Visa ឬ Mastercard</small>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true">○</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="form-error is-hidden" id="checkout-error" role="alert"></p>
+          </form>
+
+          <!-- Right: Order Summary -->
+          <aside class="card card-padded checkout-summary">
+            <div class="card-heading-row">
+              <div class="icon-badge icon-badge-sm">
+                <img src="assets/icon-bag-alt.svg" alt="">
+              </div>
+              <h2 class="card-title-sm">សង្ខេបការបញ្ជាទិញ</h2>
+            </div>
+
+            <p class="summary-meta" id="checkout-summary-meta">0 items · Dine-in</p>
+            <div class="divider"></div>
+
+            <div class="checkout-items" id="checkout-items"></div>
+
+            <div class="divider"></div>
+
+            <div class="totals-list totals-list-lg">
+              <div class="total-row">
+                <span>សរុបរង (Subtotal)</span>
+                <strong id="checkout-subtotal">$0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>ពន្ធ (Tax 8%)</span>
+                <strong id="checkout-tax">$0.00</strong>
+              </div>
+              <div class="total-row">
+                <span>សេវាកម្ម (Service)</span>
+                <strong id="checkout-service">$0.00</strong>
+              </div>
+              <div class="divider"></div>
+              <div class="total-row total-row-grand-lg">
+                <strong>សរុប (Total)</strong>
+                <strong class="text-accent" id="checkout-total">$0.00</strong>
+              </div>
+            </div>
+
+            <button type="submit" form="checkout-form" class="btn-primary btn-lg btn-full" id="place-order-btn">
+              <span id="place-order-label">បញ្ជាទិញឥឡូវ · $0.00</span>
+              <img src="assets/icon-arrow.svg" alt="">
+            </button>
+            <p class="helper-note">អ្នកនឹងទទួលបានលេខបញ្ជាទិញ និងវិក្កយបត្រសម្រាប់បោះពុម្ព។</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ORDER HISTORY & RECEIPT ==================== -->
+    <section id="view-history" class="view is-hidden" aria-label="Order history">
+      <div class="container page-body">
+        <!-- Confirmation Banner -->
+        <div class="confirmation-banner is-hidden" id="confirmation-banner">
+          <div class="confirmation-left">
+            <span class="check-badge">
+              <img src="assets/icon-check-white.svg" alt="">
+            </span>
+            <p id="confirmation-text"></p>
+          </div>
+          <p class="confirmation-meta" id="confirmation-meta"></p>
+        </div>
+
+        <div class="page-header">
+          <div class="progress-bar">
+            <button type="button" class="back-link" data-nav="menu">
+              <img src="assets/icon-back.svg" alt="">
+              <span>ត្រឡប់ទៅម៉ឺនុយ</span>
+            </button>
+          </div>
+          <h1 class="page-title">ប្រវត្តិការបញ្ជាទិញ · History</h1>
+          <p class="page-subtitle">មើលប្រវត្តិការបញ្ជាទិញ និងបោះពុម្ពវិក្កយបត្រសម្រាប់ Dine-in, Take away ឬ Delivery។
+          </p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="card card-padded history-empty is-hidden" id="history-empty">
+          <p>មិនទាន់មានការបញ្ជាទិញនៅឡើយទេ។ សូមជ្រើសរើសមុខម្ហូបពីម៉ឺនុយជាមុនសិន។</p>
+          <button type="button" class="btn-primary" data-nav="menu">
+            <span>ទៅកាន់ម៉ឺនុយ</span>
+            <img src="assets/icon-arrow.svg" alt="">
+          </button>
+        </div>
+
+        <div class="history-layout" id="history-layout">
+          <!-- Left: Recent Orders -->
+          <div class="card card-padded orders-panel">
+            <div class="orders-panel-header">
+              <h2 class="panel-title">ការបញ្ជាទិញថ្មីៗ</h2>
+              <span class="count-pill" id="orders-count-pill">0 orders</span>
+            </div>
+
+            <div class="orders-table">
+              <div class="orders-table-head">
+                <span>ORDER NO.</span>
+                <span>DATE &amp; TIME</span>
+                <span>TYPE</span>
+                <span>TOTAL</span>
+                <span>RECEIPT</span>
+              </div>
+              <div class="orders-rows" id="orders-rows"></div>
+            </div>
+          </div>
+
+          <!-- Right: Printable Receipt -->
+          <aside class="card card-padded receipt-card" id="receipt-card">
+            <div class="receipt-header">
+              <div>
+                <p class="eyebrow">MLUP KHMER</p>
+                <h2 class="receipt-title">វិក្កយបត្រ · Receipt</h2>
+              </div>
+              <button type="button" class="btn-outline" id="print-receipt-btn">
+                <img src="assets/icon-print.svg" alt="">
+                <span>បោះពុម្ព</span>
+              </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="receipt-meta" id="receipt-meta"></div>
+
+            <div class="divider"></div>
+
+            <div class="receipt-items" id="receipt-items"></div>
+
+            <div class="divider"></div>
+
+            <div class="totals-list totals-list-lg" id="receipt-totals"></div>
+
+            <div class="receipt-thank-you">
+              សូមអរគុណដែលបានគាំទ្រម្លប់ខ្មែរ!
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ABOUT ME & CONTACT ==================== -->
+    <section id="view-about" class="view is-hidden" aria-label="About Mlup Khmer">
+      <div class="container page-body">
+        <div class="progress-bar">
+          <button type="button" class="back-link" data-nav="menu">
+            <img src="assets/icon-back.svg" alt="">
+            <span>ត្រឡប់ទៅម៉ឺនុយ</span>
+          </button>
+        </div>
+
+        <div class="page-header">
+          <h1 class="page-title">អំពីម្លប់ខ្មែរ · Mlup Khmer</h1>
+          <p class="page-subtitle">ភោជនីយដ្ឋានម្ហូបខ្មែរបែបប្រពៃណី ចម្អិនដោយគ្រឿងផ្សំស្រស់ៗ និងរសជាតិដើម។</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="card card-padded about-story">
+            <div class="card-heading-row">
+              <div class="icon-badge icon-badge-sm">
+                <img src="assets/icon-grid.svg" alt="">
+              </div>
+              <h2 class="card-title-sm">អំពីយើង · About Me</h2>
+            </div>
+
+            <p class="about-text">
+              សូមស្វាគមន៍មកកាន់ម្លប់ខ្មែរ! គេហទំព័រនេះត្រូវបានបង្កើតឡើងដើម្បីចែករំលែករសជាតិម្ហូបខ្មែរពិតប្រាកដ
+              ចាប់ពីនំបញ្ចុក អាម៉ុកត្រី រហូតដល់បង្អែម និងភេសជ្ជៈប្រពៃណីខ្មែរ។
+            </p>
+            <p class="about-text">
+              Every dish is cooked fresh to order with fragrant kroeung, herbs, and local spices. Whether you join us
+              for dine-in, grab take away on the go, or order delivery to your door, thank you for supporting our
+              kitchen.
+            </p>
+
+            <div class="about-highlights">
+              <div class="about-chip">
+                <strong>52 មុខម្ហូប</strong>
+                <span>Khmer &amp; English menu</span>
+              </div>
+              <div class="about-chip">
+                <strong>ចម្អិនស្រស់ៗរាល់ថ្ងៃ</strong>
+                <span>Made to order</span>
+              </div>
+              <div class="about-chip">
+                <strong>សេវាកម្ម 3 ប្រភេទ</strong>
+                <span>Dine-in, Take away, Delivery</span>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn-primary" data-nav="menu">
+                <span>មើលម៉ឺនុយ · Explore Menu</span>
+                <img src="assets/icon-arrow.svg" alt="">
+              </button>
+            </div>
+          </div>
+
+          <aside class="card card-padded about-contact">
+            <div class="card-heading-row">
+              <div class="icon-badge icon-badge-sm">
+                <img src="assets/icon-pin-red.svg" alt="">
+              </div>
+              <h2 class="card-title-sm">ទីតាំង និងទំនាក់ទំនង · Location</h2>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span>អាសយដ្ឋាន (Address)</span>
+                <strong>St.96 Christopher Howes Phnom Penh BS16, AP18, Cambodia</strong>
+              </div>
+              <div class="info-row">
+                <span>ទូរស័ព្ទ (Phone)</span>
+                <strong>+855 714 270 499</strong>
+              </div>
+              <div class="info-row">
+                <span>អ៊ីមែល (Email)</span>
+                <strong>measmon927@gmail.com</strong>
+              </div>
+              <div class="info-row">
+                <span>ម៉ោងបើកលក់ (Hours)</span>
+                <strong>បើករាល់ថ្ងៃ · 11:00 AM – 9:00 PM</strong>
+              </div>
+            </div>
+
+            <div class="map-frame-wrap">
+              <iframe title="Mlup Khmer Location Map"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d488.5852876192603!2d104.91893823649514!3d11.574617658718209!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951431e152d17%3A0x9b79af8befbd4a18!2sNational%20University%20of%20Management!5e0!3m2!1sen!2sus!4v1797142907216!5m2!1sen!2sus"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Mlup Khmer · ម្លប់ខ្មែរ</span>
+      <span class="footer-info">Authentic Khmer Cuisine</span>
+      <span class="footer-info">បើករាល់ថ្ងៃ · 11:00 AM – 9:00 PM</span>
+    </div>
+  </footer>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
