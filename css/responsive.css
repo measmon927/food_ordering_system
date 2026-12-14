@@ -72,6 +72,10 @@
   .payment-grid {
     grid-template-columns: 1fr;
   }
+
+  .table-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
@@ -313,9 +317,26 @@
     text-align: center;
   }
 
+  .table-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .form-row,
   .about-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .modal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-media {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .modal-body {
+    padding: 18px;
   }
 
   .footer-inner {

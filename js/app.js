@@ -1,4 +1,8 @@
-// ==================== APPLICATION STATE ====================
+/* =====================================================================
+   APPLICATION STATE & CONTROLLER (js/app.js)
+   Manages the central `state` object, page/view switching, user actions
+   (cart, checkout, table selection, food detail modal), and event listeners.
+   ===================================================================== */
 const savedOrders = loadOrders();
 
 const state = {
@@ -7,6 +11,10 @@ const state = {
   search: "",
   fulfillment: "Dine-in",
   paymentMethod: "Cash",
+  selectedTable: "",
+  occupiedTables: loadOccupiedTables(),
+  detailDishId: null,
+  detailQty: 1,
   cart: [],
   orders: savedOrders,
   selectedOrderId: savedOrders[0]?.id || null,
@@ -28,6 +36,10 @@ function closeMobileNav() {
   if (toggle) toggle.setAttribute("aria-expanded", "false");
 }
 
+/**
+ * Switches between single-page views (home, menu, checkout, history, about)
+ * by toggling the `.is-hidden` class and refreshing the active view's UI.
+ */
 function switchView(viewName) {
   if (!VIEW_NAMES.has(viewName)) return;
 
@@ -45,6 +57,7 @@ function switchView(viewName) {
     btn.classList.toggle("is-active", btn.dataset.nav === viewName);
   });
 
+  if (viewName === "menu") renderMenu();
   if (viewName === "checkout") renderCheckout();
   if (viewName === "history") renderHistory();
 
@@ -52,14 +65,14 @@ function switchView(viewName) {
 }
 
 // ==================== STATE MUTATIONS ====================
-function addToCart(id) {
-  if (!getMenuItem(id)) return;
+function addToCart(id, qty = 1) {
+  if (!getMenuItem(id) || !Number.isInteger(qty) || qty <= 0) return;
 
   const existing = state.cart.find((entry) => entry.id === id);
   if (existing) {
-    existing.qty += 1;
+    existing.qty += qty;
   } else {
-    state.cart.push({ id, qty: 1 });
+    state.cart.push({ id, qty });
   }
   renderCart();
 }
@@ -112,6 +125,36 @@ function flashAddButton(btn) {
   btn._addTimer = setTimeout(() => {
     btn.textContent = "+ បន្ថែម";
   }, 700);
+}
+
+function selectTable(tableId) {
+  if (state.occupiedTables.includes(tableId)) return;
+  state.selectedTable = state.selectedTable === tableId ? "" : tableId;
+  renderTables();
+}
+
+function resetTables() {
+  state.occupiedTables = [...DEFAULT_OCCUPIED_TABLES];
+  state.selectedTable = "";
+  saveOccupiedTables(state.occupiedTables);
+  renderTables();
+}
+
+function openFoodDetail(id) {
+  if (!getMenuItem(id)) return;
+  state.detailDishId = id;
+  state.detailQty = 1;
+  renderFoodDetail();
+}
+
+function closeFoodDetail() {
+  state.detailDishId = null;
+  document.getElementById("food-detail-modal").classList.add("is-hidden");
+}
+
+function updateDetailQty(delta) {
+  state.detailQty = Math.max(1, state.detailQty + delta);
+  renderFoodDetail();
 }
 
 // ==================== EVENT LISTENERS ====================
@@ -170,6 +213,18 @@ document.addEventListener("click", (e) => {
   if (addBtn) {
     addToCart(addBtn.dataset.addId);
     flashAddButton(addBtn);
+    return;
+  }
+
+  const detailCard = e.target.closest("[data-detail-id]");
+  if (detailCard) {
+    openFoodDetail(detailCard.dataset.detailId);
+    return;
+  }
+
+  const tableBtn = e.target.closest("[data-table-id]");
+  if (tableBtn) {
+    selectTable(tableBtn.dataset.tableId);
     return;
   }
 
@@ -311,6 +366,14 @@ document.getElementById("checkout-form").addEventListener("submit", (e) => {
     return;
   }
 
+  if (state.fulfillment === "Dine-in" && table) {
+    if (!state.occupiedTables.includes(table)) {
+      state.occupiedTables = [...state.occupiedTables, table];
+      saveOccupiedTables(state.occupiedTables);
+    }
+    state.selectedTable = "";
+  }
+
   state.orders = nextOrders;
   state.cart = [];
   state.selectedOrderId = newOrderId;
@@ -321,11 +384,51 @@ document.getElementById("checkout-form").addEventListener("submit", (e) => {
   switchView("history");
 });
 
+document.getElementById("reset-tables-btn").addEventListener("click", resetTables);
+
+document.getElementById("detail-close-btn").addEventListener("click", closeFoodDetail);
+
+document.getElementById("food-detail-modal").addEventListener("click", (e) => {
+  if (e.target.id === "food-detail-modal") {
+    closeFoodDetail();
+  }
+});
+
+document.getElementById("detail-qty-minus").addEventListener("click", () => {
+  updateDetailQty(-1);
+});
+
+document.getElementById("detail-qty-plus").addEventListener("click", () => {
+  updateDetailQty(1);
+});
+
+document.getElementById("detail-add-btn").addEventListener("click", () => {
+  if (!state.detailDishId) return;
+  addToCart(state.detailDishId, state.detailQty);
+  closeFoodDetail();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && state.detailDishId) {
+    closeFoodDetail();
+  } else if (
+    (e.key === "Enter" || e.key === " ") &&
+    e.target.matches("[data-detail-id]")
+  ) {
+    e.preventDefault();
+    openFoodDetail(e.target.dataset.detailId);
+  }
+});
+
 document.getElementById("print-receipt-btn").addEventListener("click", () => {
   window.print();
 });
 
-// ==================== INIT ====================
+/* =====================================================================
+   STARTUP INITIALIZATION
+   Runs once on page load: applies saved/system theme, updates header style,
+   and renders the initial menu grid, cart sidebar, and order history.
+   ===================================================================== */
 initTheme();
 updateHeaderScroll();
 renderMenu();

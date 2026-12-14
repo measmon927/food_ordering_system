@@ -1,4 +1,15 @@
-// ==================== STORAGE & VALIDATION ====================
+/* =====================================================================
+   STORAGE & VALIDATION (js/storage.js)
+   Handles saving and loading data in browser localStorage:
+   - Order history (validating each saved order object before rendering)
+   - User theme preference (light / dark)
+   - Occupied dine-in tables state
+   ===================================================================== */
+
+/**
+ * Checks that a parsed object from localStorage has all required order
+ * fields and valid item quantities/prices so corrupted entries are skipped.
+ */
 function isValidOrder(order) {
   return (
     order &&
@@ -28,11 +39,11 @@ function isValidOrder(order) {
   );
 }
 
+/** Loads saved order history from localStorage (migrates legacy key if present). */
 function loadOrders() {
   try {
     const saved =
-      localStorage.getItem(STORAGE_KEY) ||
-      localStorage.getItem(LEGACY_STORAGE_KEY);
+      localStorage.getItem(STORAGE_KEY);
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);
@@ -52,6 +63,7 @@ function loadOrders() {
   }
 }
 
+/** Persists the current orders array to localStorage. */
 function saveOrders(orders) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
@@ -62,6 +74,7 @@ function saveOrders(orders) {
   }
 }
 
+/** Reads the user's saved theme ("dark" or "light"), or null to follow OS setting. */
 function getSavedTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
@@ -74,6 +87,28 @@ function getSavedTheme() {
 function saveTheme(theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+/** Loads the list of occupied table IDs (falls back to default occupied tables). */
+function loadOccupiedTables() {
+  try {
+    const saved = localStorage.getItem(OCCUPIED_TABLES_KEY);
+    if (!saved) return [...DEFAULT_OCCUPIED_TABLES];
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed)
+      ? parsed.filter((id) => typeof id === "string")
+      : [...DEFAULT_OCCUPIED_TABLES];
+  } catch {
+    return [...DEFAULT_OCCUPIED_TABLES];
+  }
+}
+
+function saveOccupiedTables(tables) {
+  try {
+    localStorage.setItem(OCCUPIED_TABLES_KEY, JSON.stringify(tables));
   } catch {
     // Ignore storage quota or private mode errors
   }

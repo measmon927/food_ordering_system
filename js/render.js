@@ -1,4 +1,10 @@
-// ==================== FORMATTING & DOMAIN HELPERS ====================
+/* =====================================================================
+   UI RENDERING & FORMATTING (js/render.js)
+   Each render*() function reads from `state` (js/app.js) and `MENU_ITEMS`
+   (js/menu-data.js) and updates a specific section of the DOM.
+   ===================================================================== */
+
+/** Formats a numeric price as "$X.XX". */
 function formatMoney(value) {
   return "$" + value.toFixed(2);
 }
@@ -100,6 +106,7 @@ const systemThemeQuery = window.matchMedia
   ? window.matchMedia("(prefers-color-scheme: dark)")
   : null;
 
+/** Applies "dark" or "light" theme to <html>, updates the toggle icon/label, and meta bar color. */
 function applyTheme(theme) {
   const activeTheme = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", activeTheme);
@@ -146,6 +153,7 @@ function initTheme() {
 }
 
 // ==================== VIEW RENDERING ====================
+/** Filters MENU_ITEMS by active category and search query, then builds the #dish-grid cards. */
 function renderMenu() {
   const query = state.search.trim().toLowerCase();
   const filtered = MENU_ITEMS.filter((item) => {
@@ -173,7 +181,7 @@ function renderMenu() {
   grid.innerHTML = filtered
     .map(
       (item) => `
-      <article class="dish-card">
+      <article class="dish-card" data-detail-id="${item.id}" tabindex="0" aria-label="${escapeHtml(item.name)} details">
         <img class="dish-photo" src="${item.image}" alt="${escapeHtml(item.name)}" data-fallback-cat="${escapeHtml(item.category)}">
         <div class="dish-body">
           <p class="dish-category">${escapeHtml(item.khmerCategory)}</p>
@@ -191,6 +199,7 @@ function renderMenu() {
     .join("");
 }
 
+/** Updates the right-hand cart sidebar, mobile bottom bar, and item quantity controls. */
 function renderCart() {
   const { itemCount, subtotal, tax, service, total } = getCartTotals();
 
@@ -246,6 +255,85 @@ function renderCart() {
     .join("");
 }
 
+/** Renders all 8 dining tables, marking occupied ones disabled and highlighting the active table. */
+function renderTables() {
+  const occupiedSet = new Set(state.occupiedTables);
+  const availableCount = DINING_TABLES.filter(
+    (t) => !occupiedSet.has(t.id),
+  ).length;
+
+  document.getElementById("available-table-count").textContent =
+    `${availableCount} ទំនេរ · ${availableCount} available`;
+
+  if (state.selectedTable && occupiedSet.has(state.selectedTable)) {
+    state.selectedTable = "";
+  }
+  document.getElementById("table-number").value = state.selectedTable;
+
+  document.getElementById("table-grid").innerHTML = DINING_TABLES.map((t) => {
+    const isOccupied = occupiedSet.has(t.id);
+    const isSelected = !isOccupied && state.selectedTable === t.id;
+    const classes = [
+      "table-btn",
+      isOccupied ? "is-occupied" : "",
+      isSelected ? "is-selected" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const statusText = isOccupied ? "មានភ្ញៀវ · Occupied" : "ទំនេរ · Available";
+
+    return `
+      <button type="button" class="${classes}" data-table-id="${escapeHtml(t.id)}" ${isOccupied ? "disabled" : ""}>
+        <strong>${escapeHtml(t.label)}</strong>
+        <small>${escapeHtml(t.seats)}</small>
+        <span class="table-status-tag">${statusText}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+/* =====================================================================
+   FOOD DETAIL MODAL RENDERING
+   Populates the popup card with per-dish ingredients, spice level, style,
+   and category serving/prep metadata before removing .is-hidden.
+   ===================================================================== */
+function renderFoodDetail() {
+  const modal = document.getElementById("food-detail-modal");
+  const item = getMenuItem(state.detailDishId);
+
+  if (!item) {
+    modal.classList.add("is-hidden");
+    return;
+  }
+
+  const info = CATEGORY_DETAILS[item.category] || CATEGORY_DETAILS.Mains;
+  const dishInfo = (typeof DISH_DETAILS !== "undefined" && DISH_DETAILS[item.id]) || {};
+  const photo = document.getElementById("detail-photo");
+  photo.dataset.fallbackCat = item.category;
+  delete photo.dataset.fallbackApplied;
+  photo.src = item.image;
+  photo.alt = item.name;
+
+  document.getElementById("detail-category").textContent =
+    `${item.khmerCategory} · ${item.category}`;
+  document.getElementById("detail-title").textContent = item.name;
+  document.getElementById("detail-khmer").textContent = item.khmerName || "";
+  document.getElementById("detail-price").textContent = formatMoney(item.price);
+  document.getElementById("detail-desc").textContent = item.description;
+  document.getElementById("detail-ingredients").textContent =
+    dishInfo.ingredients || "Fresh local herbs, seasonal produce, and Khmer spices";
+  document.getElementById("detail-prep").textContent = info.prepTime;
+  document.getElementById("detail-serving").textContent = info.serving;
+  document.getElementById("detail-spice").textContent = dishInfo.spice || info.spice || "Mild";
+  document.getElementById("detail-style").textContent = dishInfo.style || info.style;
+  document.getElementById("detail-qty").textContent = String(state.detailQty);
+  document.getElementById("detail-add-label").textContent =
+    `+ បន្ថែមទៅកន្ត្រក · ${formatMoney(item.price * state.detailQty)}`;
+
+  modal.classList.remove("is-hidden");
+}
+
+/** Syncs checkout totals, fulfillment fields (Dine-in table / Delivery address), payment choice, and items. */
 function renderCheckout() {
   const { itemCount, subtotal, tax, service, total } = getCartTotals();
   const typeInfo = ORDER_TYPES[state.fulfillment] || ORDER_TYPES["Dine-in"];
@@ -276,6 +364,10 @@ function renderCheckout() {
     .getElementById("delivery-address-group")
     .classList.toggle("is-hidden", state.fulfillment !== "Delivery");
   document.getElementById("cash-payment-hint").textContent = typeInfo.cashHint;
+
+  if (state.fulfillment === "Dine-in") {
+    renderTables();
+  }
 
   document.querySelectorAll(".payment-option").forEach((option) => {
     const selected = option.dataset.payment === state.paymentMethod;
@@ -310,6 +402,7 @@ function renderCheckout() {
     .join("");
 }
 
+/** Renders the saved order history list and displays the printable receipt for the selected order. */
 function renderHistory() {
   const banner = document.getElementById("confirmation-banner");
   const emptyBox = document.getElementById("history-empty");

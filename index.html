@@ -348,8 +348,19 @@
               </div>
 
               <div class="field-group" id="dinein-table-group">
-                <label for="table-number" class="field-label">លេខតុ (Table number - optional)</label>
-                <input type="text" id="table-number" class="text-input" placeholder="ឧ. តុលេខ 4">
+                <div class="table-header-row">
+                  <label class="field-label">តុទំនេរ · Available tables (optional)</label>
+                  <div class="table-header-actions">
+                    <span class="badge-soft" id="available-table-count">6 ទំនេរ</span>
+                    <button type="button" class="remove-btn" id="reset-tables-btn">Reset</button>
+                  </div>
+                </div>
+                <div class="table-legend">
+                  <span class="legend-item"><i class="legend-dot is-available"></i> ទំនេរ · Available</span>
+                  <span class="legend-item"><i class="legend-dot is-occupied"></i> មានភ្ញៀវ · Occupied</span>
+                </div>
+                <div class="table-grid" id="table-grid" role="group" aria-label="Available tables"></div>
+                <input type="hidden" id="table-number" value="">
               </div>
 
               <div class="field-group is-hidden" id="delivery-address-group">
@@ -628,6 +639,62 @@
     </section>
   </main>
 
+  <!-- Food Detail Modal -->
+  <div class="modal-backdrop is-hidden" id="food-detail-modal" role="dialog" aria-modal="true"
+    aria-labelledby="detail-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="detail-close-btn" aria-label="Close food details">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal-media">
+        <img id="detail-photo" src="" alt="" data-fallback-cat="Mains">
+      </div>
+
+      <div class="modal-body">
+        <p class="dish-category" id="detail-category"></p>
+        <h2 class="modal-title" id="detail-title"></h2>
+        <p class="modal-khmer" id="detail-khmer"></p>
+        <p class="modal-price" id="detail-price"></p>
+        <p class="modal-desc" id="detail-desc"></p>
+
+        <div class="detail-specs">
+          <div class="detail-spec detail-spec-stack">
+            <span>គ្រឿងផ្សំសំខាន់ · Ingredients</span>
+            <strong id="detail-ingredients"></strong>
+          </div>
+          <div class="detail-spec">
+            <span>កម្រិតរសជាតិ / ហឹរ · Spice</span>
+            <strong id="detail-spice"></strong>
+          </div>
+          <div class="detail-spec">
+            <span>រយៈពេលចម្អិន · Prep time</span>
+            <strong id="detail-prep"></strong>
+          </div>
+          <div class="detail-spec">
+            <span>បរិមាណ · Serving</span>
+            <strong id="detail-serving"></strong>
+          </div>
+          <div class="detail-spec">
+            <span>លក្ខណៈពិសេស · Style</span>
+            <strong id="detail-style"></strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <div class="qty-stepper modal-qty-stepper">
+            <button type="button" class="qty-btn" id="detail-qty-minus" aria-label="Decrease quantity">−</button>
+            <span class="qty-num" id="detail-qty">1</span>
+            <button type="button" class="qty-btn" id="detail-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn-primary modal-add-btn" id="detail-add-btn">
+            <span id="detail-add-label">+ បន្ថែមទៅកន្ត្រក</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Minimal Footer -->
   <footer class="site-footer" id="site-footer">
     <div class="container footer-inner">
@@ -637,6 +704,7 @@
     </div>
   </footer>
 
+  <!-- Scripts loaded in dependency order: Data -> Storage -> Render -> App Controller -->
   <script src="js/menu-data.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/render.js"></script>

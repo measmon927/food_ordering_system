@@ -1,5 +1,11 @@
-// ==================== DATA ====================
+// ============================================================================
+// MENU DATA & APP CONFIGURATION
+// Holds all 52 Khmer dishes, fulfillment types, dining tables, dish details,
+// and shared constants used across storage, rendering, and app controllers.
+// ============================================================================
 
+// Complete catalog of 52 dishes (each item includes id, English/Khmer names,
+// category, Khmer description, price in USD, and local image path).
 const MENU_ITEMS = [
   // STARTERS - ម្ហូបក្លែម
   {
@@ -10,7 +16,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "នំបញ្ចុកស្រស់ បម្រើជាមួយសម្លការីត្រីបែបប្រពៃណីខ្មែរ។",
     price: 2.5,
-    image: "assets/nom-banh-chok.jpg",
+    image: "assets/khmer_food/nom-banh-chok.jpeg",
   },
   {
     id: "fresh-spring-rolls",
@@ -21,7 +27,7 @@ const MENU_ITEMS = [
     description:
       "បន្លែស្រស់ និងជីរចម្រុះ រុំជាមួយសន្លឹកណែម បម្រើជាមួយទឹកជ្រលក់។",
     price: 3.0,
-    image: "assets/fresh-spring-rolls.jpg",
+    image: "assets/khmer_food/fresh-spring-rolls.jpeg",
   },
   {
     id: "fried-spring-rolls",
@@ -31,7 +37,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបក្លែម",
     description: "ណែមចៀនស្រួយឆ្ងាញ់ មានបន្លែ និងសាច់នៅខាងក្នុង។",
     price: 3.5,
-    image: "assets/fried-spring-rolls.jpg",
+    image: "assets/khmer_food/fried-spring-rolls.webp",
   },
   {
     id: "khmer-sausage",
@@ -42,7 +48,7 @@ const MENU_ITEMS = [
     description:
       "សាច់ក្រកខ្មែរបែបប្រពៃណី អាំងឱ្យមានក្លិនឈ្ងុយ និងរសជាតិឆ្ងាញ់។",
     price: 4.0,
-    image: "assets/khmer-sausage.jpg",
+    image: "assets/khmer_food/khmer-grilled-sausage.jpg",
   },
   {
     id: "beef-skewers",
@@ -52,7 +58,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបក្លែម",
     description: "សាច់គោប្រឡាក់គ្រឿងទេសខ្មែរ រួចអាំងលើចង្កាក់ឱ្យមានក្លិនឈ្ងុយ។",
     price: 4.5,
-    image: "assets/beef-skewers.jpg",
+    image: "assets/khmer_food/khmer-beef-skewers.jpeg",
   },
   {
     id: "green-mango-salad",
@@ -62,7 +68,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបក្លែម",
     description: "ញាំស្វាយខ្ចីរសជាតិជូរអែម លាយជាមួយជីរ សណ្ដែកដី និងទឹកប្រឡាក់។",
     price: 3.25,
-    image: "assets/green-mango-salad.jpg",
+    image: "assets/khmer_food/green-mango-salad.jpeg",
   },
   {
     id: "banana-flower-salad",
@@ -72,7 +78,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបក្លែម",
     description: "ញាំផ្កាចេកស្រស់ លាយជាមួយជីរចម្រុះ និងទឹកប្រឡាក់បែបខ្មែរ។",
     price: 3.75,
-    image: "assets/banana-flower-salad.jpg",
+    image: "assets/khmer_food/banana-flower-salad.jpeg",
   },
   {
     id: "fried-fish-cakes",
@@ -82,7 +88,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបក្លែម",
     description: "ប្រហិតត្រីចៀនពណ៌មាស បម្រើជាមួយទឹកម្ទេសផ្អែម។",
     price: 3.5,
-    image: "assets/fried-fish-cakes.jpg",
+    image: "assets/khmer_food/khmer-fish-cakes.jpeg",
   },
 
   // MAIN DISHES - ម្ហូបចម្បង
@@ -94,7 +100,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "អាម៉ុកត្រីបែបប្រពៃណី ចំហុយជាមួយខ្ទិះដូង និងគ្រឿងខ្មែរ។",
     price: 6.5,
-    image: "assets/fish-amok.jpg",
+    image: "assets/khmer_food/fish-amok.jpg",
   },
   {
     id: "beef-lok-lak",
@@ -104,7 +110,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សាច់គោឆា បម្រើជាមួយបន្លែស្រស់ និងទឹកម្រេចក្រូចឆ្មា។",
     price: 6.0,
-    image: "assets/beef-lok-lak.jpg",
+    image: "assets/khmer_food/beef-lok-lak.jpeg",
   },
   {
     id: "khmer-red-curry",
@@ -115,7 +121,7 @@ const MENU_ITEMS = [
     description:
       "ការីខ្ទិះដូងរសជាតិឈ្ងុយឆ្ងាញ់ មានសាច់មាន់ បន្លែ និងដំឡូងជ្វា។",
     price: 6.5,
-    image: "assets/khmer-red-curry.jpg",
+    image: "assets/khmer_food/khmer-red-curry.jpg",
   },
   {
     id: "prahok-khtis",
@@ -125,7 +131,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ប្រហុកខ្ទិះរសជាតិឈ្ងុយ មានសាច់ជ្រូក ខ្ទិះដូង និងបន្លែស្រស់។",
     price: 5.0,
-    image: "assets/prahok-khtis.jpg",
+    image: "assets/khmer_food/prahok-khtis.jpeg",
   },
   {
     id: "kuy-teav",
@@ -135,7 +141,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "គុយទាវទឹកស៊ុបថ្លា មានសាច់ជ្រូក និងជីរស្រស់ចម្រុះ។",
     price: 3.5,
-    image: "assets/kuy-teav.jpg",
+    image: "assets/khmer_food/khmer-kuy-teav.jpeg",
   },
   {
     id: "nom-banh-chok-fish",
@@ -145,7 +151,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "នំបញ្ចុកបម្រើជាមួយសម្លត្រីបែបប្រពៃណីខ្មែរ។",
     price: 3.0,
-    image: "assets/nom-banh-chok-fish.jpg",
+    image: "assets/khmer_food/nom-banh-chok-trey.jpeg",
   },
   {
     id: "samlor-korko",
@@ -155,7 +161,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សម្លកកូរបែបប្រពៃណី មានបន្លែចម្រុះ គ្រឿងខ្មែរ និងត្រី។",
     price: 5.5,
-    image: "assets/samlor-korko.jpg",
+    image: "assets/khmer_food/samlor-korko.jpg",
   },
   {
     id: "samlor-machu",
@@ -165,7 +171,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សម្លម្ជូរខ្មែរ មានត្រី បន្លែ និងជីរស្រស់ចម្រុះ។",
     price: 5.0,
-    image: "assets/samlor-machu.jpg",
+    image: "assets/khmer_food/samlor-machu.jpeg",
   },
   {
     id: "cha-kdam",
@@ -175,7 +181,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ក្ដាមស្រស់ឆាជាមួយម្រេចខ្ចីកំពតដ៏ល្បីល្បាញ មានក្លិនឈ្ងុយ។",
     price: 9.5,
-    image: "assets/cha-kdam.jpg",
+    image: "assets/khmer_food/kampot-fried-crab.jpg",
   },
   {
     id: "ginger-chicken",
@@ -185,7 +191,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សាច់មាន់ទន់ឆាជាមួយខ្ញីស្រស់ និងបន្លែចម្រុះ។",
     price: 5.5,
-    image: "assets/ginger-chicken.jpg",
+    image: "assets/khmer_food/chicken-with-ginger.jpg",
   },
   {
     id: "fried-rice",
@@ -195,7 +201,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "បាយឆាក្រអូប លាយជាមួយស៊ុត បន្លែ និងសាច់តាមជម្រើស។",
     price: 4.0,
-    image: "assets/khmer-fried-rice.jpg",
+    image: "assets/khmer_food/khmer-fried-rice.jpeg",
   },
   {
     id: "pork-rice",
@@ -205,7 +211,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សាច់ជ្រូកប្រឡាក់គ្រឿងអាំង បម្រើជាមួយបាយ និងបន្លែជ្រក់។",
     price: 4.0,
-    image: "assets/pork-rice.jpg",
+    image: "assets/khmer_food/pork-and-rice.jpeg",
   },
   {
     id: "beef-with-ant-eggs",
@@ -215,7 +221,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ម្ហូបបែបស្រុកស្រែបែបប្រពៃណី ផ្សំពីសាច់គោ និងពងស្រមោច។",
     price: 7.5,
-    image: "assets/beef-ant-eggs.jpg",
+    image: "assets/khmer_food/beef-with-ant-eggs.jpg",
   },
   {
     id: "fried-morning-glory",
@@ -225,7 +231,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ត្រកួនស្រស់ឆាជាមួយខ្ទឹមស និងគ្រឿងទេស។",
     price: 3.0,
-    image: "assets/fried-morning-glory.jpg",
+    image: "assets/khmer_food/stir-fried-morning-glory.jpeg",
   },
   {
     id: "pork-belly-caramel",
@@ -235,7 +241,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សាច់ជ្រូកបីជាន់ចម្អិនយឺតៗជាមួយពងមាន់ ក្នុងទឹកខប្រៃផ្អែម។",
     price: 5.5,
-    image: "assets/caramelized-pork.jpg",
+    image: "assets/khmer_food/caramelized-pork.jpeg",
   },
   {
     id: "fried-ginger-fish",
@@ -245,7 +251,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ត្រីបំពងឆាជាមួយខ្ញី និងបន្លែស្រស់ចម្រុះ។",
     price: 6.0,
-    image: "assets/fried-ginger-fish.jpg",
+    image: "assets/khmer_food/fried-fish-with-ginger.jpeg",
   },
   {
     id: "beef-sour-soup",
@@ -255,7 +261,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "សម្លម្ជូរមានសាច់គោទន់ៗ ជាមួយជីរ និងបន្លែចម្រុះ។",
     price: 5.5,
-    image: "assets/beef-sour-soup.jpg",
+    image: "assets/khmer_food/beef-sour-soup.jpeg",
   },
   {
     id: "grilled-fish",
@@ -265,7 +271,7 @@ const MENU_ITEMS = [
     khmerCategory: "ម្ហូបចម្បង",
     description: "ត្រីទាំងមូលអាំងជាមួយជីរខ្មែរ និងទឹកជ្រលក់រសជាតិឆ្ងាញ់។",
     price: 7.0,
-    image: "assets/grilled-fish.jpg",
+    image: "assets/khmer_food/khmer-grilled-fish.jpeg",
   },
 
   // DESSERTS - បង្អែម
@@ -277,7 +283,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "នំអន្សមបែបប្រពៃណី ធ្វើពីអង្ករដំណើប រុំដោយស្លឹកចេក។",
     price: 2.0,
-    image: "assets/nom-ansorm.jpg",
+    image: "assets/khmer_food/nom-ansorm.jpeg",
   },
   {
     id: "nom-krok",
@@ -287,7 +293,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "នំគ្រក់តូចៗ មានខ្ទិះដូងទន់ល្មើយ និងរសជាតិឈ្ងុយឆ្ងាញ់។",
     price: 2.5,
-    image: "assets/nom-krok.jpg",
+    image: "assets/khmer_food/nom-krok.jpg",
   },
   {
     id: "num-khmer",
@@ -297,7 +303,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "នំចាក់ចាន់ខ្មែរច្រើនស្រទាប់ មានពណ៌ស្រស់ស្អាត។",
     price: 2.0,
-    image: "assets/num-chak-kachan.jpg",
+    image: "assets/khmer_food/num-chak-kachan.jpeg",
   },
   {
     id: "num-a-kor",
@@ -307,7 +313,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "នំអាកោរចំហុយទន់ល្មើយ បន្ថែមខ្ទិះដូងពីលើ។",
     price: 2.0,
-    image: "assets/num-a-kor.jpg",
+    image: "assets/khmer_food/num-a-kor.jpeg",
   },
   {
     id: "banana-sticky-rice",
@@ -317,7 +323,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "ចេកផ្អែមជាមួយអង្ករដំណើប រុំដោយស្លឹកចេក។",
     price: 2.5,
-    image: "assets/banana-sticky-rice.jpg",
+    image: "assets/khmer_food/banana-sticky-rice.jpeg",
   },
   {
     id: "pumpkin-custard",
@@ -327,7 +333,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "សង់ខ្យាខ្ទិះដូង និងស៊ុត មានរសជាតិផ្អែម ចំហុយក្នុងផ្លែល្ពៅ។",
     price: 3.0,
-    image: "assets/pumpkin-custard.jpg",
+    image: "assets/khmer_food/pumpkin-custard.jpeg",
   },
   {
     id: "banana-in-coconut",
@@ -337,7 +343,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "ចេកទុំចម្អិនក្នុងខ្ទិះដូងផ្អែម មានរសជាតិឈ្ងុយឆ្ងាញ់។",
     price: 2.5,
-    image: "assets/banana-in-coconut.jpg",
+    image: "assets/khmer_food/banana-in-coconut-milk.jpg",
   },
   {
     id: "mango-sticky-rice",
@@ -347,7 +353,7 @@ const MENU_ITEMS = [
     khmerCategory: "បង្អែម",
     description: "បាយដំណើបផ្អែម បម្រើជាមួយស្វាយស្រស់ និងខ្ទិះដូង។",
     price: 3.5,
-    image: "assets/mango-sticky-rice.png",
+    image: "assets/khmer_food/mango-sticky-rice.jpg",
   },
 
   // DRINKS - ភេសជ្ជៈ
@@ -359,7 +365,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "កាហ្វេខ្មែររសជាតិខ្លាំង លាយជាមួយទឹកដោះគោខាប់ផ្អែម និងទឹកកក។",
     price: 2.0,
-    image: "assets/khmer-iced-coffee.jpg",
+    image: "assets/khmer_food/khmer-iced-coffee.jpeg",
   },
   {
     id: "pandan-juice",
@@ -370,7 +376,7 @@ const MENU_ITEMS = [
     description:
       "ទឹកស្លឹកតើយធ្វើស្រស់នៅផ្ទះ មានក្លិនក្រអូប និងផ្តល់ភាពស្រស់ស្រាយ។",
     price: 1.75,
-    image: "assets/pandan-juice.jpg",
+    image: "assets/khmer_food/pandan-juice.jpeg",
   },
   {
     id: "sugarcane-juice",
@@ -390,7 +396,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "ទឹកដូងខ្ចីស្រស់ បម្រើជូនពេលត្រជាក់ស្រួលពិសា។",
     price: 2.0,
-    image: "assets/fresh-coconut.jpg",
+    image: "assets/khmer_food/fresh-coconut.webp",
   },
   {
     id: "lemon-iced-tea",
@@ -400,7 +406,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "តែខ្មៅលាយជាមួយក្រូចឆ្មាស្រស់ និងស្ករបន្តិច បម្រើជាមួយទឹកកក។",
     price: 2.0,
-    image: "assets/lemon-iced-tea.jpg",
+    image: "assets/khmer_food/lemon-iced-tea.jpg",
   },
   {
     id: "lime-soda",
@@ -410,7 +416,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "សូដាមានពពុះ លាយជាមួយទឹកក្រូចឆ្មាស្រស់ ផ្តល់រសជាតិស្រស់ស្រាយ។",
     price: 2.25,
-    image: "assets/lime-soda.jpg",
+    image: "assets/khmer_food/fresh-lime-soda.jpeg",
   },
   {
     id: "passion-fruit-juice",
@@ -420,7 +426,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "ទឹកផាសិនស្រស់ មានរសជាតិផ្អែមលាយជូរ ឆ្ងាញ់ស្រស់ស្រាយ។",
     price: 2.5,
-    image: "assets/passion-fruit-juice.jpg",
+    image: "assets/khmer_food/passion-fruit-juice.webp",
   },
   {
     id: "watermelon-juice",
@@ -430,7 +436,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "ទឹកឪឡឹកស្រស់ បម្រើជូនពេលត្រជាក់ស្រួលពិសា។",
     price: 2.25,
-    image: "assets/watermelon-juice.jpg",
+    image: "assets/khmer_food/watermelon-juice.jpg",
   },
   {
     id: "butterfly-pea",
@@ -441,7 +447,7 @@ const MENU_ITEMS = [
     description:
       "តែផ្កាអញ្ជាន់ពណ៌ខៀវស្រស់ស្អាត អាចបន្ថែមក្រូចឆ្មាតាមចំណង់ចំណូលចិត្ត។",
     price: 2.0,
-    image: "assets/butterfly-pea-tea.jpg",
+    image: "assets/khmer_food/butterfly-pea-tea.jpeg",
   },
   {
     id: "tamarind-juice",
@@ -451,7 +457,7 @@ const MENU_ITEMS = [
     khmerCategory: "ភេសជ្ជៈ",
     description: "ទឹកអំពិលរសជាតិផ្អែមជូរ ផ្តល់អារម្មណ៍ស្រស់ស្រាយ។",
     price: 2.0,
-    image: "assets/tamarind-juice.jpg",
+    image: "assets/khmer_food/tamarind-juice.jpg",
   },
 
   // SPECIALS - មុខម្ហូបពិសេស
@@ -464,7 +470,7 @@ const MENU_ITEMS = [
     description:
       "នំបញ្ចុកបម្រើជាមួយទឹកគ្រឿងត្រី និងជីរខ្មែរបែបប្រពៃណី មានរសជាតិឈ្ងុយឆ្ងាញ់។",
     price: 4.5,
-    image: "assets/nom-banh-chok-teuk-kroeung.jpg",
+    image: "assets/khmer_food/nom-banh-chok-teuk-kroeung.jpeg",
   },
   {
     id: "kdam-mrech-kampot",
@@ -484,7 +490,7 @@ const MENU_ITEMS = [
     khmerCategory: "មុខម្ហូបពិសេស",
     description: "សាច់គោឆាជាមួយស្លឹកគ្រៃ រំដេង និងគ្រឿងខ្មែរឈ្ងុយឆ្ងាញ់។",
     price: 6.5,
-    image: "assets/beef-kroeung.jpg",
+    image: "assets/khmer_food/beef-kroeung.jpeg",
   },
   {
     id: "chicken-amok",
@@ -494,7 +500,7 @@ const MENU_ITEMS = [
     khmerCategory: "មុខម្ហូបពិសេស",
     description: "សាច់មាន់ទន់ចំហុយជាមួយការីគ្រឿងខ្មែរ និងខ្ទិះដូងឈ្ងុយឆ្ងាញ់។",
     price: 6.0,
-    image: "assets/chicken-amok.jpg",
+    image: "assets/khmer_food/chicken-amok.jpeg",
   },
   {
     id: "grilled-pork-ribs",
@@ -505,7 +511,7 @@ const MENU_ITEMS = [
     description:
       "ឆ្អឹងជំនីជ្រូកសាច់ជាប់ច្រើន ប្រឡាក់គ្រឿងខ្មែរបែបប្រពៃណី រួចអាំងឱ្យឈ្ងុយ។",
     price: 7.5,
-    image: "assets/grilled-pork-ribs.jpg",
+    image: "assets/khmer_food/khmer-grilled-pork-ribs.webp",
   },
   {
     id: "fried-river-prawns",
@@ -515,7 +521,7 @@ const MENU_ITEMS = [
     khmerCategory: "មុខម្ហូបពិសេស",
     description: "បង្គាទន្លេស្រស់ចៀនជាមួយខ្ទឹមស និងគ្រឿងទេសខ្មែរ។",
     price: 8.5,
-    image: "assets/fried-river-prawns.jpg",
+    image: "assets/khmer_food/fried-river-prawns.webp",
   },
   {
     id: "samlor-proher",
@@ -525,7 +531,7 @@ const MENU_ITEMS = [
     khmerCategory: "មុខម្ហូបពិសេស",
     description: "សម្លបន្លែខ្មែរបែបប្រពៃណី មានជីរចម្រុះ និងគ្រឿងទេសក្រអូប។",
     price: 5.5,
-    image: "assets/samlor-proher.jpg",
+    image: "assets/khmer_food/samlor-proher.jpeg",
   },
   {
     id: "beef-with-lok-lak-sauce",
@@ -536,10 +542,11 @@ const MENU_ITEMS = [
     description:
       "សាច់គោពិសេសទន់ឆ្ងាញ់ បម្រើជាមួយទឹកជ្រលក់ក្រូចឆ្មា និងម្រេចកំពតប្រចាំហាង។",
     price: 8.0,
-    image: "assets/premium-beef-lok-lak.jpg",
+    image: "assets/khmer_food/premium-beef-lok-lak.jpg",
   },
 ];
 
+// Fulfillment types available at Checkout (Dine-in, Take away, Delivery)
 const ORDER_TYPES = {
   "Dine-in": {
     cashHint: "ទូទាត់នៅតុគិតលុយ · Pay at counter",
@@ -555,9 +562,323 @@ const ORDER_TYPES = {
   },
 };
 
+// Restaurant tables rendered in Checkout when "Dine-in" is selected
+const DINING_TABLES = [
+  { id: "Table 1", label: "តុលេខ 1 · Table 1", seats: "2 កៅអី · 2 seats" },
+  { id: "Table 2", label: "តុលេខ 2 · Table 2", seats: "2 កៅអី · 2 seats" },
+  { id: "Table 3", label: "តុលេខ 3 · Table 3", seats: "4 កៅអី · 4 seats" },
+  { id: "Table 4", label: "តុលេខ 4 · Table 4", seats: "4 កៅអី · 4 seats" },
+  { id: "Table 5", label: "តុលេខ 5 · Table 5", seats: "4 កៅអី · 4 seats" },
+  { id: "Table 6", label: "តុលេខ 6 · Table 6", seats: "6 កៅអី · 6 seats" },
+  { id: "Table 7", label: "តុលេខ 7 · Table 7", seats: "6 កៅអី · 6 seats" },
+  { id: "Table 8", label: "តុលេខ 8 · Table 8", seats: "8 កៅអី · 8 seats" },
+];
+
+// Tables pre-marked as occupied on first visit (customers can click Reset to restore)
+const DEFAULT_OCCUPIED_TABLES = ["Table 2", "Table 5"];
+
+// Default prep time, serving size, and style grouped by dish category
+const CATEGORY_DETAILS = {
+  Starters: {
+    prepTime: "10–15 នាទី · mins",
+    serving: "1 ចាន · 1 plate",
+    style: "បើកឆាកស្រស់ៗ · Fresh appetizer",
+    spice: "មិនហឹរ / ល្មម · Mild",
+  },
+  Mains: {
+    prepTime: "15–20 នាទី · mins",
+    serving: "1 ចានធំ · 1 main portion",
+    style: "ចម្អិនថ្មីៗ · Cooked to order",
+    spice: "ល្មម · Mild–Medium",
+  },
+  Desserts: {
+    prepTime: "5–10 នាទី · mins",
+    serving: "1 ចំណែក · 1 serving",
+    style: "បង្អែមប្រពៃណី · Traditional sweet",
+    spice: "ផ្អែម · Sweet (No spice)",
+  },
+  Drinks: {
+    prepTime: "5 នាទី · mins",
+    serving: "1 កែវ · 1 chilled glass",
+    style: "ភេសជ្ជៈស្រស់ · Freshly prepared",
+    spice: "ស្រស់ស្រាយ · Refreshing",
+  },
+  Specials: {
+    prepTime: "20–25 នាទី · mins",
+    serving: "1 ចានពិសេស · Chef signature",
+    style: "រសជាតិពិសេសប្រចាំហាង · Signature dish",
+    spice: "ល្មម · Medium aromatic",
+  },
+};
+
+// Detailed per-dish ingredients, spice level, and flavor note for Food Detail modal
+const DISH_DETAILS = {
+  "num-banh-chok": {
+    ingredients: "នំបញ្ចុកស្រស់, សាច់ត្រី, គ្រឿងបុក, ត្រយូងចេក, ស្ពៃក្តោប · Rice noodles, fish curry, banana blossom",
+    spice: "មិនហឹរ · Mild & herbal",
+    style: "អាហារប្រពៃណីពេលព្រឹក · Classic Khmer curry noodles",
+  },
+  "fresh-spring-rolls": {
+    ingredients: "សន្លឹកណែម, បង្គា, ជីរចម្រុះ, ត្រសក់, ទឹកត្រីផ្អែម · Rice paper, shrimp, fresh herbs, sweet dip",
+    spice: "មិនហឹរ · Mild",
+    style: "ស្រស់ស្រួយ មិនចៀន · Light & fresh rolls",
+  },
+  "fried-spring-rolls": {
+    ingredients: "សាច់ជ្រូកចិញ្ច្រាំ, មីសួ, ការ៉ុត, ផ្សិតត្រចៀកកណ្តុរ · Minced pork, glass noodles, wood-ear mushroom",
+    spice: "មិនហឹរ · Mild (Sweet chili dip)",
+    style: "ស្រួយឈ្ងុយ · Crispy golden rolls",
+  },
+  "khmer-sausage": {
+    ingredients: "សាច់ជ្រូក, គ្រឿងទេសខ្មែរ, ខ្ទឹមស, ម្រេច · Seasoned pork, garlic, Khmer spices",
+    spice: "មិនហឹរ · Mild & savory",
+    style: "អាំងឈ្ងុយ · Smoky grilled sausage",
+  },
+  "beef-skewers": {
+    ingredients: "សាច់គោ, ស្លឹកគ្រៃ, ល្មៀត, ទឹកឃ្មុំ, ជ្រក់ល្ហុង · Marinated beef, lemongrass, turmeric, pickled papaya",
+    spice: "មិនហឹរ · Mild & aromatic",
+    style: "អាំងលើធ្យូង · Charcoal-grilled skewers",
+  },
+  "green-mango-salad": {
+    ingredients: "ស្វាយខ្ចី, បង្គាក្រៀម, សណ្តែកដីលីង, ជីរអង្កាម · Green mango, dried shrimp, peanuts, mint",
+    spice: "ហឹរល្មម · Tangy & medium spicy",
+    style: "ជូរអែមហឹរ · Crisp refreshing salad",
+  },
+  "banana-flower-salad": {
+    ingredients: "ត្រយូងចេក, សាច់មាន់ហែក, សណ្តែកដី, ជីរ · Banana blossom, shredded chicken, peanuts, herbs",
+    spice: "មិនហឹរ · Mild & zesty",
+    style: "ស្រស់ឆ្ងាញ់ · Crunchy Khmer herb salad",
+  },
+  "fried-fish-cakes": {
+    ingredients: "សាច់ត្រីកិន, គ្រឿងបុក, សណ្តែកគួរ, ទឹកជ្រលក់ · Fish paste, kroeung, long beans, sweet chili",
+    spice: "ហឹរតិចៗ · Mild spice",
+    style: "ទន់ស្វិតឈ្ងុយ · Golden fried patties",
+  },
+  "fish-amok": {
+    ingredients: "ត្រីរ៉ស់, ខ្ទិះដូង, គ្រឿងបុក, ស្លឹកញ, ស្លឹកចេក · Snakehead fish, coconut cream, kroeung, noni leaf",
+    spice: "មិនហឹរ · Mild & creamy",
+    style: "ម្ហូបជាតិខ្មែរ · Steamed in banana leaf cup",
+  },
+  "beef-lok-lak": {
+    ingredients: "សាច់គោទន់, ម្ទេសផ្លោក, ខ្ទឹមបារាំង, ម្រេចកំពត, ក្រូចឆ្មា · Tender beef, Kampot pepper & lime dip",
+    spice: "ហឹរម្រេច · Peppery savory",
+    style: "ឆាក្តៅៗ · Classic Cambodian stir-fry",
+  },
+  "khmer-red-curry": {
+    ingredients: "សាច់មាន់, ខ្ទិះដូង, ដំឡូងជ្វា, សណ្តែកគួរ, នំប៉័ង · Chicken, coconut milk, sweet potato, baguette",
+    spice: "ហឹរតិចៗ · Mild aromatic curry",
+    style: "សម្លការីខ្មែរ · Rich & comforting curry",
+  },
+  "prahok-khtis": {
+    ingredients: "ប្រហុកសាច់, សាច់ជ្រូកចិញ្ច្រាំ, ខ្ទិះដូង, ត្រប់, ត្រសក់ · Prahok, minced pork, coconut milk, fresh veggies",
+    spice: "ហឹរល្មម · Medium spicy",
+    style: "ទឹកជ្រលក់បុរាណ · Rich fermented fish dip",
+  },
+  "kuy-teav": {
+    ingredients: "គុយទាវ, សាច់ជ្រូក, សាច់គោប្រហិត, សណ្តែកបណ្តុះ, ជីរ · Rice noodles, pork broth, herbs, fried garlic",
+    spice: "មិនហឹរ · Mild (Chili on side)",
+    style: "ស៊ុបថ្លាឈ្ងុយ · Traditional noodle soup",
+  },
+  "nom-banh-chok-fish": {
+    ingredients: "នំបញ្ចុក, សម្លត្រី, ស្លឹកគ្រៃ, បន្លែស្រស់ · Rice noodles, spiced fish gravy, crisp vegetables",
+    spice: "ហឹរតិចៗ · Mild herbal",
+    style: "រសជាតិដើម · Authentic Khmer noodle bowl",
+  },
+  "samlor-korko": {
+    ingredients: "ត្រីរ៉ស់, ល្ហុង, ត្រប់, ល្ពៅ, អង្ករលីង, គ្រឿងបុក · Fish, green papaya, pumpkin, roasted rice, kroeung",
+    spice: "មិនហឹរ · Mild & earthy",
+    style: "សម្លប្រពៃណី · Hearty Khmer vegetable stew",
+  },
+  "samlor-machu": {
+    ingredients: "ត្រីស្រស់, ម្នាស់, ប៉េងប៉ោះ, ត្រកួន, អំពិលទុំ · Fish, pineapple, morning glory, tamarind broth",
+    spice: "ហឹរតិចៗ · Tangy & mild",
+    style: "ជូរស្រស់ · Classic Khmer sour soup",
+  },
+  "cha-kdam": {
+    ingredients: "ក្តាមសមុទ្រ, ម្រេចកំពតខ្ចី, ខ្ទឹមស, ទឹកប្រេងខ្យង · Fresh crab, green Kampot peppercorns, garlic",
+    spice: "ហឹរម្រេច · Aromatic Kampot pepper",
+    style: "ម្ហូបឆ្នេរសមុទ្រ · Coastal signature crab",
+  },
+  "ginger-chicken": {
+    ingredients: "សាច់មាន់, ខ្ញីខ្ចីហាន់, ខ្ទឹមបារាំង, ស្លឹកខ្ទឹម · Chicken, shredded fresh ginger, onion, scallions",
+    spice: "មិនហឹរ · Warm ginger notes",
+    style: "ឆាឈ្ងុយ · Homestyle ginger stir-fry",
+  },
+  "fried-rice": {
+    ingredients: "បាយអង្ករផ្កាម្លិះ, ស៊ុត, សាច់, ការ៉ុត, សណ្តែកបារាំង · Jasmine rice, egg, vegetables, soy seasoning",
+    spice: "មិនហឹរ · Mild",
+    style: "បាយឆាក្តៅៗ · Wok-tossed fried rice",
+  },
+  "pork-rice": {
+    ingredients: "សាច់ជ្រូកអាំង, បាយស, ពងទាជ្រក់, ជ្រក់ត្រសក់ · Grilled pork, steamed rice, pickled radish",
+    spice: "មិនហឹរ · Mild & savory-sweet",
+    style: "អាហារពេញនិយម · Classic Cambodian breakfast",
+  },
+  "beef-with-ant-eggs": {
+    ingredients: "សាច់គោ, ពងស្រមោច, ម្ទេស, ខ្ទឹមស, ជីរ · Tender beef, weaver ant eggs, chili, basil",
+    spice: "ហឹរល្មម · Tangy & medium spicy",
+    style: "ម្ហូបស្រុកស្រែ · Rare countryside delicacy",
+  },
+  "fried-morning-glory": {
+    ingredients: "ត្រកួនស្រស់, ខ្ទឹមស, ប្រេងខ្យង, ម្ទេស · Water spinach, crushed garlic, oyster sauce",
+    spice: "មិនហឹរ / ល្មម · Mild garlic",
+    style: "បន្លែស្រួយ · Quick high-heat greens",
+  },
+  "pork-belly-caramel": {
+    ingredients: "សាច់ជ្រូកបីជាន់, ពងទា, ស្ករត្នោត, ទឹកត្រី, ម្រេច · Pork belly, boiled eggs, palm sugar caramel",
+    spice: "មិនហឹរ · Sweet & savory",
+    style: "ខទន់រលាយ · Slow-braised Khmer pork",
+  },
+  "fried-ginger-fish": {
+    ingredients: "ត្រីចៀនស្រួយ, ខ្ញី, ផ្សិត, ទឹកប្រេងខ្យង · Crispy fish, ginger strips, savory soy glaze",
+    spice: "មិនហឹរ · Mild & aromatic",
+    style: "ស្រួយក្រៅទន់ក្នុង · Crispy ginger fish",
+  },
+  "beef-sour-soup": {
+    ingredients: "សាច់គោហាន់, ត្រកួន, ម្អម, អំពិលទុំ, ម្ទេស · Beef slices, rice paddy herb, tamarind",
+    spice: "ហឹរតិចៗ · Tangy & savory",
+    style: "សម្លជូរក្តៅៗ · Bright herbal beef soup",
+  },
+  "grilled-fish": {
+    ingredients: "ត្រីរ៉ស់អាំង, ស្លឹកគ្រៃ, ជីរ, ទឹកត្រីអំពិលទុំ · Whole grilled fish, lemongrass, tamarind dip",
+    spice: "មិនហឹរ · Mild (Spicy dip on side)",
+    style: "អាំងធ្យូង · Traditional whole grilled fish",
+  },
+  "nom-ansorm": {
+    ingredients: "អង្ករដំណើប, សណ្តែកបាយ, សាច់ជ្រូក/ចេក, ស្លឹកចេក · Sticky rice, mung bean, banana leaf",
+    spice: "ផ្អែម / ប្រៃល្មម · Rich & hearty",
+    style: "នំប្រពៃណី · Festive Cambodian rice cake",
+  },
+  "nom-krok": {
+    ingredients: "ម្សៅអង្ករ, ខ្ទិះដូង, ស្លឹកខ្ទឹម, ស្ករស · Rice flour, coconut cream, scallions",
+    spice: "ផ្អែមប្រៃ · Creamy & crispy edge",
+    style: "នំក្តៅៗ · Coconut rice pancakes",
+  },
+  "num-khmer": {
+    ingredients: "ម្សៅដំឡូងមី, ខ្ទិះដូង, ស្លឹកតើយ, ស្ករស · Tapioca flour, coconut milk, pandan extract",
+    spice: "ផ្អែម · Soft & chewy",
+    style: "នំច្រើនស្រទាប់ · Colorful layered cake",
+  },
+  "num-a-kor": {
+    ingredients: "ម្សៅអង្ករ, ស្ករត្នោត, ខ្ទិះដូងស្រស់ · Rice flour, palm sugar, grated coconut",
+    spice: "ផ្អែមស្រាល · Light & fluffy",
+    style: "នំចំហុយ · Steamed palm sugar cake",
+  },
+  "banana-sticky-rice": {
+    ingredients: "អង្ករដំណើប, ចេកណាំវ៉ាទុំ, ខ្ទិះដូង, សណ្តែកខ្មៅ · Sticky rice, ripe banana, coconut, black beans",
+    spice: "ផ្អែម · Naturally sweet",
+    style: "ខ្ចប់ស្លឹកចេក · Steamed banana rice parcel",
+  },
+  "pumpkin-custard": {
+    ingredients: "ល្ពៅ, ពងទា, ខ្ទិះដូង, ស្ករត្នោត, ស្លឹកតើយ · Whole pumpkin, egg custard, coconut, palm sugar",
+    spice: "ផ្អែម · Silky & rich",
+    style: "បង្អែមពិសេស · Steamed inside whole pumpkin",
+  },
+  "banana-in-coconut": {
+    ingredients: "ចេកទុំ, ខ្ទិះដូង, គ្រាប់សាគូ, ល្ងលីង · Ripe bananas, coconut cream, tapioca pearls, sesame",
+    spice: "ផ្អែម · Warm & creamy",
+    style: "បង្អែមខ្ទិះ · Warm coconut banana dessert",
+  },
+  "mango-sticky-rice": {
+    ingredients: "ស្វាយកែវរមៀតទុំ, អង្ករដំណើប, ខ្ទិះដូង, ល្ង · Ripe mango, sticky rice, coconut cream, sesame",
+    spice: "ផ្អែម · Tropical & creamy",
+    style: "ពេញនិយម · Fresh mango & sticky rice",
+  },
+  "khmer-iced-coffee": {
+    ingredients: "កាហ្វេលីងខ្មែរ, ទឹកដោះគោខាប់, ទឹកកក · Dark roasted Khmer coffee, condensed milk, ice",
+    spice: "ផ្អែមឈ្ងុយ · Bold & creamy",
+    style: "ភេសជ្ជៈត្រជាក់ · Strong Cambodian iced coffee",
+  },
+  "pandan-juice": {
+    ingredients: "ស្លឹកតើយស្រស់, ស្ករស, ទឹកកក · Fresh pandan leaves, light syrup, ice",
+    spice: "ផ្អែមស្រាល · Fragrant & herbal",
+    style: "ក្រអូបប្រហើរ · Homemade pandan cooler",
+  },
+  "sugarcane-juice": {
+    ingredients: "ទឹកអំពៅកិនស្រស់, ក្រូចឆ្មា, ទឹកកក · Fresh pressed sugarcane, hint of lime",
+    spice: "ផ្អែមស្រស់ · Naturally sweet",
+    style: "កិនភ្លាមៗ · Crisp chilled cane juice",
+  },
+  "fresh-coconut": {
+    ingredients: "ដូងក្រអូបខ្ចី 100% · Chilled young aromatic coconut",
+    spice: "ស្រស់ធម្មជាតិ · Pure hydration",
+    style: "ធម្មជាតិ 100% · Whole fresh coconut",
+  },
+  "lemon-iced-tea": {
+    ingredients: "តែក្រហម, ក្រូចឆ្មាស្រស់, ទឹកឃ្មុំ/ស្ករ · Brewed black tea, fresh lemon, ice",
+    spice: "ជូរអែម · Crisp citrus",
+    style: "ត្រជាក់ស្រស់ · Classic lemon iced tea",
+  },
+  "lime-soda": {
+    ingredients: "សូដា, ក្រូចឆ្មាស្រស់, អំបិលតិច, ស្ករ · Sparkling soda, fresh lime juice",
+    spice: "ជូរស្រស់ · Fizzy & zesty",
+    style: "ត្រជាក់ចិត្ត · Sparkling lime refresher",
+  },
+  "passion-fruit-juice": {
+    ingredients: "ផាសិនស្រស់, ស្ករស, ទឹកកក · Fresh passion fruit pulp, syrup, ice",
+    spice: "ជូរអែម · Bright & tangy",
+    style: "វីតាមីន C · Vibrant tropical juice",
+  },
+  "watermelon-juice": {
+    ingredients: "ឪឡឹកក្រហមស្រស់, ទឹកកក · Fresh blended red watermelon",
+    spice: "ផ្អែមធម្មជាតិ · Light & hydrating",
+    style: "ស្រស់ត្រជាក់ · 100% fresh fruit juice",
+  },
+  "butterfly-pea": {
+    ingredients: "ផ្កាអញ្ជាន់ស្ងួត, ទឹកឃ្មុំ, ក្រូចឆ្មា · Butterfly pea blossom, honey, optional lime",
+    spice: "ស្រាល · Floral & soothing",
+    style: "ពណ៌ខៀវធម្មជាតិ · Antioxidant herbal tea",
+  },
+  "tamarind-juice": {
+    ingredients: "អំពិលទុំ, ស្ករត្នោត, អំបិលតិច, ទឹកកក · Ripe tamarind, palm sugar, pinch of salt",
+    spice: "ជូរអែម · Classic sweet-sour",
+    style: "ភេសជ្ជៈប្រពៃណី · Traditional tamarind cooler",
+  },
+  "nom-banh-chok-teuk-kroeung": {
+    ingredients: "នំបញ្ចុក, ទឹកគ្រឿងត្រី, សណ្តែកដី, បន្លែស្រស់ · Rice noodles, rich fish herb dip, peanuts",
+    spice: "ហឹរល្មម · Rich & aromatic",
+    style: "ពិសេសប្រចាំហាង · Signature Khmer noodle feast",
+  },
+  "kdam-mrech-kampot": {
+    ingredients: "ក្តាមស្រស់, ម្រេចកំពត, ខ្ទឹមស, ទឹកប្រេងខ្យង · Fresh crab, Kampot peppercorn sauce",
+    spice: "ហឹរម្រេច · Bold Kampot pepper",
+    style: "មុខម្ហូបពិសេស · Famous Kampot coastal dish",
+  },
+  "beef-kroeung": {
+    ingredients: "សាច់គោ, ស្លឹកគ្រៃ, រំដេង, ល្មៀត, ស្លឹកក្រូចសើច · Beef, lemongrass kroeung paste, kaffir lime",
+    spice: "ហឹរតិចៗ · Fragrant herbal stir-fry",
+    style: "គ្រឿងខ្មែរពិត · Aromatic Khmer beef",
+  },
+  "chicken-amok": {
+    ingredients: "សាច់មាន់ទន់, ខ្ទិះដូង, គ្រឿងបុក, ពងមាន់ · Chicken breast, coconut cream, kroeung",
+    spice: "មិនហឹរ · Creamy & mild",
+    style: "ចំហុយស្លឹកចេក · Steamed coconut chicken curry",
+  },
+  "grilled-pork-ribs": {
+    ingredients: "ឆ្អឹងជំនីជ្រូក, ទឹកឃ្មុំ, ខ្ទឹមស, ម្រេចកំពត · Pork ribs, honey glaze, garlic, pepper",
+    spice: "មិនហឹរ · Smoky & tender",
+    style: "អាំងក្តៅៗ · Juicy marinated ribs",
+  },
+  "fried-river-prawns": {
+    ingredients: "បង្គាទន្លេធំ, ខ្ទឹមសបំពង, ម្រេច, ទឹកជ្រលក់ · Giant river prawns, crispy garlic, lime dip",
+    spice: "មិនហឹរ · Savory & garlicky",
+    style: "ពិសេស · Crispy whole river prawns",
+  },
+  "samlor-proher": {
+    ingredients: "ត្រី, ល្ពៅ, ននោង, ស្លឹកម្រុំ, ផ្សិត, ប្រហុក · Fish, luffa, pumpkin, moringa leaves",
+    spice: "មិនហឹរ · Light & fragrant",
+    style: "សម្លបុរាណ · Aromatic traditional broth",
+  },
+  "beef-with-lok-lak-sauce": {
+    ingredients: "សាច់គោពិសេស, ស៊ុតចៀន, ទឹកម្រេចកំពត · Premium beef, fried egg, signature lime pepper",
+    spice: "ហឹរម្រេច · Bold & tender",
+    style: "ប្រចាំហាង · Chef's premium Lok Lak",
+  },
+};
+
+// App configuration constants
 const TAX_RATE = 0.08;
 const STORAGE_KEY = "mlup_khmer_orders";
-const LEGACY_STORAGE_KEY = "juniper_kitchen_orders";
+const OCCUPIED_TABLES_KEY = "mlup_khmer_occupied_tables";
 const THEME_KEY = "mlup_khmer_theme";
 const PAYMENT_METHODS = new Set(["Cash", "ABA Pay / KHQR", "Card"]);
 const VIEW_NAMES = new Set(["home", "menu", "checkout", "history", "about"]);
